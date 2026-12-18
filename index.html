@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jornada da fatura</title>
+<meta name="claude:search" content="História interativa em que a pessoa vira uma fatura de energia de usina e, rolando a página ou clicando em COMEÇAR ETAPAS, percorre o processo: coleta por robô ou pelo Painel de Faturas e LUPA, leitura pelo scrapper, Modelo Usina, boletagem pelo motor ou pela tela Boletins de Usina e envio ao EnergyClub pela Modelo Usina ou subindo fatura e boletim à mão em Acompanhamento de usinas. Faixas laterais AUTOMÁTICO e MANUAL mostram quem faz cada etapa, e um mouse animado clica nas telas manuais. Também: scrollytelling, fluxograma animado, onboarding do processo de faturas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="jornada.css">
+</head>
+<body>
+
+<div id="fundo" aria-hidden="true">
+  <img data-foto="solar" src="img/solar.jpg" alt="">
+  <img data-foto="hidro" src="img/hidro.jpg" alt="">
+  <img data-foto="codigo" src="img/codigo.jpg" alt="">
+  <img data-foto="maos" src="img/maos.jpg" alt="">
+  <img data-foto="racks" src="img/racks.jpg" alt="">
+  <img data-foto="controle" src="img/controle.jpg" alt="">
+  <img data-foto="arquivo" src="img/arquivo.jpg" alt="">
+  <img data-foto="mesa" src="img/mesa.jpg" alt="">
+  <img data-foto="linhas" src="img/linhas.jpg" alt="">
+  <div class="veu"></div>
+</div>
+
+<header class="topo">
+  <a href="#inicio" class="marca"><img src="img/move-branco.png" alt="Move Energia" width="112" height="28"></a>
+  <nav aria-label="Etapas">
+    <a href="#coleta">Coleta</a><a href="#leitura">Leitura</a><a href="#modelo-usina">Modelo Usina</a><a href="#boletagem">Boletagem</a><a href="#energyclub">EnergyClub</a>
+  </nav>
+  <button id="auto" type="button" aria-pressed="false" aria-label="Continuar" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="tocar" d="M4 2.5v11l9-5.5z"/><path class="pausar" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Continuar</span></button>
+</header>
+
+<!-- Faixas laterais: acende a de quem está trabalhando naquele momento -->
+<div class="margem a acesa" aria-hidden="true"><svg viewBox="0 0 92 70"><path d="M46 14V6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="6" r="6" fill="currentColor"/><path fill-rule="evenodd" fill="currentColor" d="M28 14h36a16 16 0 0 1 16 16v22a16 16 0 0 1-16 16H28a16 16 0 0 1-16-16V30a16 16 0 0 1 16-16zm6 19a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm24 0a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/><rect x="1" y="32" width="8" height="20" rx="4" fill="currentColor"/><rect x="83" y="32" width="8" height="20" rx="4" fill="currentColor"/></svg><span>AUTOMÁTICO</span></div>
+<div class="margem m acesa" aria-hidden="true"><svg viewBox="0 0 22 28"><path d="M3 2v19l5-4.500 4 8.500 4.200-2-4-8.300H19z" fill="currentColor"/></svg><span>MANUAL</span></div>
+
+<main>
+
+<!-- ================= NASCIMENTO ================= -->
+<section class="cena hero" id="inicio" data-foto="solar">
+  <div class="palco">
+    <svg class="trilho" aria-hidden="true"><path class="base"/><path class="feito"/></svg>
+    <h1>Hoje você é uma fatura de energia</h1>
+    <p class="cartaz intro">Você acabou de sair da distribuidora com a produção de uma usina impressa no peito. Falta chegar ao EnergyClub.</p>
+    <div class="doca nua" data-dock></div>
+    <div class="cartaz nome">
+      <label for="nome">Seu nome na fatura</label>
+      <input id="nome" type="text" maxlength="26" autocomplete="off" placeholder="Digite seu nome">
+    </div>
+    <div class="partida on" data-entre="-1,.3">
+      <button id="comecar" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.500v11l9-5.500z"/></svg>COMEÇAR ETAPAS</button>
+      <p>ou role a página no seu ritmo</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 1. COLETA ================= -->
+<section class="cena fork" id="coleta" data-foto="codigo" data-foto-b="maos">
+  <div class="palco">
+    <svg class="trilho" aria-hidden="true"><path class="base"/><path class="base b"/><path class="feito"/><path class="feito b"/></svg>
+    <h2 class="pergunta">Coleta: quem vem te buscar?</h2>
+    <div class="via a">
+      <div class="texto">
+        <h3>O robô</h3>
+        <p>Ele entra no portal da distribuidora, ou abre o e-mail que ela mandou, acha sua UC e te baixa em PDF. Ninguém precisa clicar.</p>
+        <dl><div><dt>Programa</dt><dd>Robôs de coleta</dd></div><div><dt>Quem cuida</dt><dd>Automático</dd></div></dl>
+      </div>
+      <div class="janela" role="img" aria-label="Ilustração: robô entra no portal, busca a UC e baixa o PDF da fatura">
+        <svg class="robo" viewBox="0 0 92 62" aria-hidden="true"><path d="M46 12V4" stroke="#EEE8D8" stroke-width="3" stroke-linecap="round"/><circle class="antena" cx="46" cy="5" r="5" fill="#F07F3A"/><rect x="12" y="12" width="68" height="54" rx="16" fill="#57799A"/><rect x="12" y="12" width="68" height="14" rx="12" fill="#7c9bb8"/><rect x="20" y="24" width="52" height="26" rx="12" fill="#062243"/><g class="pisca"><circle cx="35" cy="37" r="5.5" fill="#F9B27F"/><circle cx="57" cy="37" r="5.5" fill="#F9B27F"/></g><rect x="3" y="28" width="8" height="20" rx="4" fill="#F07F3A"/><rect x="81" y="28" width="8" height="20" rx="4" fill="#F07F3A"/></svg>
+        <div class="barra"><i></i><i></i><i></i><span>Portal da distribuidora</span></div>
+        <div class="corpo">
+          <div class="lado"><div class="doca" data-dock></div><p class="fala" data-at=".15">Me chamaram pelo número da UC.</p></div>
+          <div>
+            <div class="busca"><span>UC</span><b data-type=".14,.18">3204417</b></div>
+            <ul class="passos">
+              <li data-at=".12">Faz login no portal</li>
+              <li data-at=".19">Acha a fatura de 11/2026</li>
+              <li data-at=".24">Baixa o PDF</li>
+              <li data-at=".29">Guarda em <code>2026.11/3204417.pdf</code></li>
+              <li data-at=".33">Marca como capturada</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="via b">
+      <div class="texto">
+        <h3>Uma pessoa</h3>
+        <p>O portal caiu ou mudou a senha? A Operação baixa seu PDF pelo Painel de Faturas e te passa na LUPA, que acha sua usina e acerta seu nome.</p>
+        <dl><div><dt>Programa</dt><dd>Painel de Faturas + LUPA</dd></div><div><dt>Quem cuida</dt><dd>Operação</dd></div></dl>
+      </div>
+      <div class="janela" role="img" aria-label="Ilustração: um mouse clica no site da distribuidora, marca a captura no Painel de Faturas e, na LUPA, escolhe Fatura Usinas, processa e envia para a nuvem">
+        <div class="barra"><span>Painel de Faturas</span></div>
+        <table class="painel"><thead><tr><th>UC</th><th>Site</th><th>Captura</th><th>Status</th></tr></thead><tbody>
+          <tr><td>3198852</td><td><svg class="globo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16"/></svg></td><td><i class="caixa on"></i></td><td><em class="st verde">CAPTURADA</em></td></tr>
+          <tr class="eu"><td>3204417</td><td><span class="alvo" data-clique=".5"><svg class="globo" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16"/></svg></span></td><td><span class="alvo" data-clique=".57"><i class="caixa"></i></span></td><td><span class="troca" data-at=".575"><em class="st cinza">SEM FATURA</em><em class="st verde">CAPTURADA</em></span></td></tr>
+        </tbody></table>
+        <div class="corpo">
+          <div class="lado"><div class="doca" data-dock><svg class="lente" viewBox="0 0 60 80" aria-hidden="true"><path d="M38 44 50 70" stroke="#F5651D" stroke-width="10" stroke-linecap="round"/><circle cx="27" cy="27" r="21" fill="rgba(255,255,255,.35)" stroke="#F5651D" stroke-width="7"/></svg></div></div>
+          <div class="lupas">
+            <img class="lupa" src="img/lupa.png" alt="" width="105" height="41">
+            <div class="abas"><span data-clique=".645">Fatura Usinas</span><span>Boletim Usinas</span></div>
+            <span class="bt" data-clique=".715">Processar faturas</span>
+            <span class="bt laranja" data-clique=".84">Enviar para nuvem</span>
+          </div>
+        </div>
+        <p class="arquivo"><span data-type=".75,.81">FATURA_1_000. UFV GIRASSOL_11-26.pdf</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. LEITURA ================= -->
+<section class="cena esq" id="leitura" data-foto="racks">
+  <div class="palco">
+    <svg class="trilho" aria-hidden="true"><path class="base"/><path class="feito"/></svg>
+    <div class="texto">
+      <h2>O scrapper te lê inteira</h2>
+      <p>Uma luz passa por você e cada número vira um campo no banco de dados. Se algo parecer estranho, ele deixa um alerta para conferir.</p>
+      <p class="aviso">Aqui não existe caminho manual. Ninguém digita nada.</p>
+      <dl><div><dt>Programa</dt><dd>ScrapperFaturas</dd></div><div><dt>Quem cuida</dt><dd>Automático, várias vezes ao dia</dd></div></dl>
+    </div>
+    <div class="janela" role="img" aria-label="Ilustração: os campos da fatura são lidos e gravados no banco de dados">
+      <div class="barra"><span>Leitura da fatura</span></div>
+      <div class="corpo">
+        <div class="lado"><div class="doca"  data-dock><i class="feixe"></i></div><p class="fala" data-at=".26">Que luz forte!</p></div>
+        <table class="campos"><tbody>
+          <tr data-at=".26"><th>UC</th><td data-type=".26,.31">3204417</td></tr>
+          <tr data-at=".32"><th>Mês</th><td data-type=".32,.37">11/2026</td></tr>
+          <tr data-at=".38"><th>Injetada</th><td data-type=".38,.43">42.380 kWh</td></tr>
+          <tr data-at=".44"><th>Compensada</th><td data-type=".44,.49">41.900 kWh</td></tr>
+          <tr data-at=".50"><th>Saldo</th><td data-type=".50,.55">480 kWh</td></tr>
+          <tr data-at=".56"><th>Valor</th><td data-type=".56,.61">R$ 187,40</td></tr>
+          <tr data-at=".62"><th>Vencimento</th><td data-type=".62,.67">10/12/2026</td></tr>
+        </tbody></table>
+      </div>
+      <div class="banco" data-at=".72"><svg viewBox="0 0 34 38" aria-hidden="true"><path d="M2 7v24c0 3 7 5 15 5s15-2 15-5V7" fill="#57799A"/><ellipse cx="17" cy="7" rx="15" ry="5" fill="#8fb0cc"/><path d="M2 15c0 3 7 5 15 5s15-2 15-5M2 23c0 3 7 5 15 5s15-2 15-5" fill="none" stroke="#EEE8D8" stroke-width="1.6"/></svg><span>1 linha gravada no banco</span><em class="ok">Status OK</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. MODELO USINA ================= -->
+<section class="cena fork" id="modelo-usina" data-foto="controle" data-foto-b="maos">
+  <div class="palco">
+    <svg class="trilho" aria-hidden="true"><path class="base"/><path class="base b"/><path class="feito"/><path class="feito b"/></svg>
+    <h2 class="pergunta">Modelo Usina: ficou faltando algo?</h2>
+    <div class="via a">
+      <div class="texto">
+        <h3>Nada: ela se preenche</h3>
+        <p>A Modelo Usina puxa do banco o que o scrapper leu e preenche a linha da sua usina naquele mês.</p>
+        <dl><div><dt>Programa</dt><dd>Modelo Usina</dd></div><div><dt>Quem cuida</dt><dd>Automático</dd></div></dl>
+      </div>
+      <div class="janela" role="img" aria-label="Ilustração: a planilha Modelo Usina recebe sozinha os dados lidos da fatura">
+        <div class="barra"><span>Modelo Usina, 11/2026</span></div>
+        <table class="planilha">
+          <thead><tr><th>Usina</th><th>Injetada</th><th>Saldo</th><th>Fatura</th></tr></thead>
+          <tbody>
+            <tr><td>UFV Aurora</td><td>38.115</td><td>1.204</td><td>162,90</td></tr>
+            <tr><td>UFV Ipê</td><td>51.760</td><td>0</td><td>214,35</td></tr>
+            <tr class="eu" data-dock data-some data-at=".11"><td data-type=".11,.16">UFV Girassol</td><td data-type=".16,.21">42.380</td><td data-type=".21,.26">480</td><td data-type=".26,.31">187,40</td></tr>
+            <tr><td>CGH Serra</td><td>498.020</td><td>7.310</td><td>905,12</td></tr>
+          </tbody>
+        </table>
+        <p class="fala solta" data-at=".2">Virei uma linha de planilha.</p>
+      </div>
+    </div>
+    <div class="via b">
+      <div class="texto">
+        <h3>Um ajuste: Boletins de Usina</h3>
+        <p>Tem um desconto ou uma energia que não vem na fatura? A Operação lança em Ajustes do boletim, e ele entra no próximo boletim da usina.</p>
+        <dl><div><dt>Programa</dt><dd>Boletins de Usina</dd></div><div><dt>Quem cuida</dt><dd>Operação</dd></div></dl>
+      </div>
+      <div class="janela" role="img" aria-label="Ilustração da tela Boletins de Usina: um mouse acessa Ajustes do boletim, preenche usina, valor e observação e clica em Inserir">
+        <div class="barra"><span>Boletins de Usina</span></div>
+        <div class="corpo">
+          <div class="lado"><div class="doca" data-dock></div><p class="fala" data-at=".7">Esse desconto não estava em mim.</p></div>
+          <div class="telas">
+            <div class="tela hub" data-entre="-1,.55">
+              <p><b>Controle do boletim</b><span class="bt vazado">Acessar</span></p>
+              <p><b>Ajustes do boletim</b><span class="bt vazado" data-clique=".52">Acessar</span></p>
+              <p><b>Características das usinas</b><span class="bt vazado">Acessar</span></p>
+            </div>
+            <div class="tela" data-entre=".55,2">
+              <b class="tit">Inserir novo ajuste</b>
+              <p class="cp" data-clique=".59"><small>Usina</small><b data-type=".595,.635">000. UFV GIRASSOL</b></p>
+              <div class="par"><p class="cp" data-clique=".665"><small>Ajuste (R$)</small><b data-type=".67,.695">-50,00</b></p><p class="cp"><small>Energia (kWh)</small><b></b></p></div>
+              <p class="cp" data-clique=".73"><small>Observação</small><b data-type=".735,.78">Desconto combinado</b></p>
+              <div class="acao"><span class="bt" data-clique=".83">Inserir</span><span class="certo" data-at=".838">Ajuste inserido com sucesso.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. BOLETAGEM ================= -->
+<section class="cena fork" id="boletagem" data-foto="arquivo" data-foto-b="mesa">
+  <div class="palco">
+    <svg class="trilho" aria-hidden="true"><path class="base"/><path class="base b"/><path class="feito"/><path class="feito b"/></svg>
+    <h2 class="pergunta">Boletagem: a conta fecha sozinha?</h2>
+    <div class="via a">
+      <div class="texto">
+        <h3>Fechou: automática</h3>
+        <p>O motor de boletins refaz a conta da sua usina com a regra padrão. Sem nenhuma pendência, o boletim sai sozinho.</p>
+        <dl><div><dt>Programa</dt><dd>Motor de boletins</dd></div><div><dt>Quem cuida</dt><dd>Automático</dd></div></dl>
+      </div>
+      <div class="janela" role="img" aria-label="Ilustração: o motor de boletins confere fatura, tarifa e saldo e deixa o boletim pronto">
+        <div class="barra"><span>Motor de boletins</span></div>
+        <div class="corpo">
+          <div class="lado"><div class="doca" data-dock></div><p class="fala" data-at=".15">Pode conferir, estou certinha.</p></div>
+          <div>
+            <ul class="passos">
+              <li data-at=".13">Fatura e injetada lidas do PDF</li>
+              <li data-at=".18">Tarifa vigente no CBG</li>
+              <li data-at=".23">Energia dentro do saldo</li>
+              <li data-at=".28">Nenhuma pendência</li>
+            </ul>
+            <div class="boleto" data-at=".32"><b>Boletim pronto</b><em class="st azul">OK</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="via b">
+      <div class="texto">
+        <h3>Não fechou: Boletins de Usina</h3>
+        <p>Você para no Controle de Boletins com o motivo anotado. A Operação clica em Resolver, confere a prévia do motor e confirma os valores.</p>
+        <dl><div><dt>Programa</dt><dd>Boletins de Usina</dd></div><div><dt>Quem cuida</dt><dd>Operação</dd></div></dl>
+      </div>
+      <div class="janela" role="img" aria-label="Ilustração da tela Controle de Boletins: um mouse filtra os pendentes, clica em Resolver, digita o valor da fatura e clica em Confirmar valores">
+        <div class="barra"><span>Controle de Boletins</span></div>
+        <div class="corpo">
+          <div class="lado"><div class="doca" data-dock></div><p class="fala" data-at=".69">Esse valor é meu!</p></div>
+          <div class="telas">
+            <div class="tela lista" data-entre="-1,.625">
+              <div class="filtro"><span>11/2026</span><span class="troca" data-clique=".51"><i>Todos status</i><i>Pendentes</i></span></div>
+              <p class="some" data-at=".515"><b>UFV AURORA</b><em class="st azul">OK</em><span class="bt vazado">Cálculo</span></p>
+              <p><b>UFV GIRASSOL</b><em class="st vermelho">PENDENTE</em><span class="bt laranja" data-clique=".595">Resolver</span><small>Usina manual</small></p>
+              <p class="some" data-at=".515"><b>CGH SERRA</b><em class="st verde">LANÇADO</em><span class="bt vazado">Cálculo</span></p>
+            </div>
+            <div class="tela" data-entre=".625,2">
+              <div class="tit">UFV GIRASSOL <span class="troca" data-at=".853"><em class="st vermelho">PENDENTE</em><em class="st azul">OK</em></span></div>
+              <table class="previa"><thead><tr><th>Campo</th><th>Motor</th><th>Valor</th></tr></thead><tbody>
+                <tr><td>Injetada</td><td>42.380</td><td><b>42.380</b></td></tr>
+                <tr><td>Fatura</td><td>-</td><td><b class="cx" data-clique=".665"><span data-type=".672,.705">187,40</span></b></td></tr>
+                <tr><td>Boletim</td><td>9.999,75</td><td><b class="cx" data-clique=".745"><span data-type=".752,.795">9.812,35</span></b></td></tr>
+              </tbody></table>
+              <div class="acao"><span class="bt" data-clique=".845">Confirmar valores</span><span class="certo" data-at=".853">Valores conferidos: boletim pronto.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. ENERGYCLUB ================= -->
+<section class="cena fork" id="energyclub" data-foto="linhas" data-foto-b="maos">
+  <div class="palco">
+    <svg class="trilho" aria-hidden="true"><path class="base"/><path class="base b"/><path class="feito"/><path class="feito b"/></svg>
+    <h2 class="pergunta">EnergyClub: quem te leva até lá?</h2>
+    <div class="via a">
+      <div class="texto">
+        <h3>A Modelo Usina</h3>
+        <p>Ela manda sozinha a fatura e o boletim para a usina certa, no mês certo. Ninguém precisa abrir o EnergyClub.</p>
+        <dl><div><dt>Programa</dt><dd>Modelo Usina</dd></div><div><dt>Quem cuida</dt><dd>Automático</dd></div></dl>
+      </div>
+      <div class="janela" role="img" aria-label="Ilustração: a Modelo Usina envia a fatura e o boletim ao EnergyClub sem ninguém clicar">
+        <div class="barra"><span>Modelo Usina → EnergyClub</span></div>
+        <div class="corpo">
+          <div class="lado"><div class="doca" data-dock></div><p class="fala" data-at=".3">Cheguei sozinha!</p></div>
+          <div>
+            <p class="pasta">000. UFV GIRASSOL · nov de 26</p>
+            <div class="envio" data-barra=".12,.21"><span>FATURA_1_000. UFV GIRASSOL_11-26.pdf</span><i><b></b></i></div>
+            <div class="envio" data-barra=".2,.29"><span>BOLETIM_000. UFV GIRASSOL_11-26.pdf</span><i><b></b></i></div>
+            <p class="pronto" data-at=".3">Arquivos no EnergyClub</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="via b">
+      <div class="texto">
+        <h3>Uma pessoa</h3>
+        <p>O envio não saiu sozinho? A Operação abre Acompanhamento de usinas no EnergyClub, marca a usina, informa a fatura da distribuidora e só depois sobe o boletim.</p>
+        <dl><div><dt>Programa</dt><dd>EnergyClub</dd></div><div><dt>Quem cuida</dt><dd>Operação</dd></div></dl>
+      </div>
+      <div class="janela" role="img" aria-label="Ilustração da tela Acompanhamento de usinas do EnergyClub: um mouse marca a usina, clica em Informar Fatura da distribuidora, responde Sim, escolhe o PDF da fatura e depois faz o mesmo em Subir Boletim">
+        <div class="barra"><span>EnergyClub</span></div>
+        <div class="corpo">
+          <div class="lado"><div class="doca" data-dock></div><p class="fala" data-at=".815">Fui no braço, mas cheguei!</p></div>
+          <div class="ec">
+            <div class="ferr">
+              <b>Acompanhamento de usinas</b>
+              <span class="ib" data-clique=".53"><svg viewBox="0 0 20 20"><path d="M10 13V3M5.5 7.5 10 3l4.5 4.5M3 12.5v4h14v-4"/></svg></span>
+              <span class="ib" data-clique=".72"><svg viewBox="0 0 20 20"><path d="m2.5 4.5 1.5 1.5 2.5-3M2.5 10.5 4 12l2.5-3M2.5 16.5h3M9 5h9M9 11h9M9 17h9"/></svg></span>
+              <span class="dica um" data-entre=".495,.548">Informar Fatura da distribuidora</span>
+              <span class="dica" data-entre=".685,.738">Subir Boletim</span>
+            </div>
+            <table class="usinas">
+              <thead><tr><th>Usina</th><th>Fatura</th><th>Boletim</th></tr></thead>
+              <tbody>
+                <tr><td><span class="nm"><i class="caixa"></i>UFV AURORA</span></td><td><i class="ic ok"><svg viewBox="0 0 20 20"><path d="M11.5 2H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V6.5zM11.5 2v4.5H16M10 9v6m-2.5-2.5L10 15l2.5-2.5"/></svg></i></td><td><i class="ic env"><svg viewBox="0 0 20 20"><path d="m2.5 4.5 1.5 1.5 2.5-3M2.5 10.5 4 12l2.5-3M2.5 16.5h3M9 5h9M9 11h9M9 17h9"/></svg></i></td></tr>
+                <tr class="eu" data-at=".475"><td><span class="nm"><span class="alvo" data-clique=".475"><i class="caixa"></i></span>000. UFV GIRASSOL</span></td>
+                  <td><span class="troca" data-at=".668"><i class="ic"><svg viewBox="0 0 20 20"><path d="M5 2.5h10M5 17.5h10M6.5 2.5c0 4.5 3 5 3 7.5s-3 3-3 7.5m7-15c0 4.5-3 5-3 7.5s3 3 3 7.5"/></svg></i><i class="ic ok"><svg viewBox="0 0 20 20"><path d="M11.5 2H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V6.5zM11.5 2v4.5H16M10 9v6m-2.5-2.5L10 15l2.5-2.5"/></svg></i></span></td>
+                  <td><span class="troca" data-at=".808"><i class="ic"><svg viewBox="0 0 20 20"><path d="M5 2.5h10M5 17.5h10M6.5 2.5c0 4.5 3 5 3 7.5s-3 3-3 7.5m7-15c0 4.5-3 5-3 7.5s3 3 3 7.5"/></svg></i><i class="ic env"><svg viewBox="0 0 20 20"><path d="m2.5 4.5 1.5 1.5 2.5-3M2.5 10.5 4 12l2.5-3M2.5 16.5h3M9 5h9M9 11h9M9 17h9"/></svg></i></span></td></tr>
+                <tr><td><span class="nm"><i class="caixa"></i>CGH SERRA</span></td><td><i class="ic"><svg viewBox="0 0 20 20"><path d="M5 2.5h10M5 17.5h10M6.5 2.5c0 4.5 3 5 3 7.5s-3 3-3 7.5m7-15c0 4.5-3 5-3 7.5s3 3 3 7.5"/></svg></i></td><td><i class="ic"><svg viewBox="0 0 20 20"><path d="M5 2.5h10M5 17.5h10M6.5 2.5c0 4.5 3 5 3 7.5s-3 3-3 7.5m7-15c0 4.5-3 5-3 7.5s3 3 3 7.5"/></svg></i></td></tr>
+              </tbody>
+            </table>
+            <div class="modal" data-entre=".54,.595">
+              <div class="sw"><p>Fatura(s) disponível?</p><div class="acao"><span class="bt vazado">Cancelar</span><span class="bt vazado">Não</span><span class="bt" data-clique=".58">Sim</span></div></div>
+            </div>
+            <div class="modal" data-entre=".595,.665">
+              <div class="abrir"><p class="cab">Abrir: Downloads</p>
+                <p class="arq">BOLETIM_000. UFV GIRASSOL_11-26.pdf</p>
+                <p class="arq" data-clique=".625">FATURA_1_000. UFV GIRASSOL_11-26.pdf</p>
+                <span class="bt" data-clique=".655">Abrir</span></div>
+            </div>
+            <div class="modal" data-entre=".73,.805">
+              <div class="abrir"><p class="cab">Abrir: Downloads</p>
+                <p class="arq" data-clique=".765">BOLETIM_000. UFV GIRASSOL_11-26.pdf</p>
+                <p class="arq">FATURA_1_000. UFV GIRASSOL_11-26.pdf</p>
+                <span class="bt" data-clique=".795">Abrir</span></div>
+            </div>
+            <p class="toast" data-entre=".668,.74">Arquivos enviados com sucesso!</p>
+            <p class="toast" data-entre=".808,.905">Arquivo enviado com sucesso!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIM ================= -->
+<section class="cena fim" id="chegada" data-foto="hidro">
+  <div class="palco">
+    <svg class="trilho" aria-hidden="true"><path class="base"/><path class="feito"/></svg>
+    <div class="texto">
+      <h2><span id="fim-nome">Você</span> chegou ao fim da linha</h2>
+      <p>Mês que vem nasce outra fatura, de usina solar ou de CGH, e o caminho começa de novo.</p>
+      <a class="botao" href="#inicio">Nascer de novo</a>
+    </div>
+    <div class="doca nua" data-dock></div>
+    <div class="mapa">
+      <table>
+        <caption>O caminho inteiro</caption>
+        <thead><tr><th>Etapa</th><th>Automático</th><th>Manual</th></tr></thead>
+        <tbody>
+          <tr><th>Coleta</th><td>Robôs de coleta</td><td>Painel de Faturas + LUPA</td></tr>
+          <tr><th>Leitura</th><td>ScrapperFaturas</td><td class="nada">Não tem</td></tr>
+          <tr><th>Modelo Usina</th><td>Puxa do scrapper</td><td>Boletins de Usina<span class="onde">, em Ajustes</span></td></tr>
+          <tr><th>Boletagem</th><td>Motor de boletins</td><td>Boletins de Usina<span class="onde">, em Controle</span></td></tr>
+          <tr><th>EnergyClub</th><td>Envio pela Modelo Usina</td><td>EnergyClub<span class="onde">, em Acompanhamento de usinas</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Nomes de usina, números e telas são exemplos para ilustrar o processo.</p>
+  <p>Fotos do Wikimedia Commons, ajustadas em cor e tamanho: painéis solares, Jason Blackeye (CC0); barragem, Jani Brumat (CC0); código, Markus Spiske (CC0); digitação, Simon Hattinga Verschure (CC0); data center, <a href="https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg">PiDatacenters</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); sala de controle, Zonk43 (domínio público); arquivo, Samuel Zeller (CC0); mesa, autor desconhecido (CC0); linhas de transmissão, <a href="https://commons.wikimedia.org/wiki/File:Transmission_Lines_at_Sunset.jpg">Kkiefuik</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+</footer>
+
+<!-- A fatura que caminha (a cópia "b" aparece só nas bifurcações) -->
+<div class="inv" id="inv" aria-hidden="true">
+  <svg class="pernas" viewBox="0 0 120 60"><g class="p1"><path d="M42 0v40" stroke="#062243" stroke-width="7" stroke-linecap="round"/><path d="M36 46c0-8 12-8 14-4l10 4c4 2 3 6-1 6H38c-2 0-2-2-2-6z" fill="#F07F3A"/></g><g class="p2"><path d="M78 0v40" stroke="#062243" stroke-width="7" stroke-linecap="round"/><path d="M72 46c0-8 12-8 14-4l10 4c4 2 3 6-1 6H74c-2 0-2-2-2-6z" fill="#F07F3A"/></g></svg>
+  <div class="papel">
+    <div class="cab"><span class="olhos"><i><b></b></i><i><b></b></i></span><span>Distribuidora<br>de energia</span></div>
+    <div class="l"><small>Titular</small><strong class="v-nome">Colaborador Move</strong></div>
+    <div class="dois"><div><small>UC</small><strong>3204417</strong></div><div><small>Referência</small><strong>11/2026</strong></div></div>
+    <div class="us"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 2.8l2.9 2.9-1.4 1.4-2.9-2.9zM18.3 16.9l2.9 2.9-1.4 1.4-2.9-2.9zM19.8 2.8l1.4 1.4-2.9 2.9-1.4-1.4zM5.7 16.9l1.4 1.4-2.9 2.900-1.4-1.4z"/></svg><strong class="v-usina">000. UFV GIRASSOL</strong></div>
+    <div class="barras"></div>
+    <div class="dois"><div><small>Injetada</small><strong class="v-inj">42.380 kWh</strong></div><div><small>Vencimento</small><strong>10/12/2026</strong></div></div>
+    <div class="tot"><small>Total a pagar</small><strong>R$ 187,40</strong></div>
+    <i class="codigo"></i>
+    <div class="selos"><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="carimbo">Coletada</span>
+  </div>
+</div>
+
+<!-- O mouse das partes manuais: sai da faixa MANUAL e clica nas telas -->
+<div class="onda" id="onda" aria-hidden="true"></div>
+<div class="mouse" id="mouse" aria-hidden="true"><svg viewBox="0 0 22 28"><path d="M3 2v19l5-4.500 4 8.500 4.200-2-4-8.300H19z" fill="#fff" stroke="#062243" stroke-width="1.800" stroke-linejoin="round"/></svg></div>
+
+<script src="jornada.js"></script>
+</body>
+</html>
